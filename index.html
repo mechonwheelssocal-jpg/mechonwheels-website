@@ -209,36 +209,171 @@
 
     /* Hero */
     .hero {
-      padding: 180px 0 120px;
-      min-height: 90vh;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 96px 0 0;
+      min-height: 92vh;
+      min-height: 92svh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-dark) url('hero-d100.jpg') center 38% / cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Dark purple-tinted gradient overlay: photo shows through up top and on
+       the right, the text zone stays dark, and the bottom fades into the page */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 90% 55% at 15% 0%, rgba(147, 51, 234, 0.35) 0%, transparent 60%),
+        linear-gradient(100deg, rgba(10, 10, 15, 0.93) 0%, rgba(10, 10, 15, 0.82) 45%, rgba(26, 16, 46, 0.55) 100%),
+        linear-gradient(to top, var(--bg-dark) 0%, rgba(10, 10, 15, 0.45) 22%, transparent 45%);
+    }
+
+    .hero > .container {
+      flex: 1;
       display: flex;
       align-items: center;
-      background: radial-gradient(circle at center top, rgba(147, 51, 234, 0.15) 0%, transparent 60%),
-        linear-gradient(to bottom, var(--bg-dark), var(--bg-alt));
-      border-bottom: 1px solid var(--border);
+      width: 100%;
     }
 
     .hero-content {
       max-width: 800px;
+      padding: 40px 0 48px;
     }
 
     .hero-title {
       font-size: clamp(2.5rem, 5vw, 4rem);
       letter-spacing: -1.5px;
       margin-bottom: 24px;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Gradient key phrase with a purple accent underline */
+    .hero-accent {
+      background: linear-gradient(92deg, var(--accent-second) 0%, #f59e0b 55%, var(--accent-hover) 130%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--accent-second);
+      text-shadow: none;
+      border-bottom: 4px solid var(--accent);
+      padding-bottom: 2px;
     }
 
     .hero-subtitle {
       font-size: clamp(1.1rem, 2vw, 1.25rem);
       max-width: 650px;
       margin-bottom: 40px;
-      color: var(--text-muted);
+      color: #e2e8f0;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
     }
 
     .hero-btns {
       display: flex;
       gap: 16px;
       flex-wrap: wrap;
+    }
+
+    /* Extra glow behind the primary hero CTA */
+    .hero .btn-primary {
+      box-shadow: 0 10px 36px rgba(147, 51, 234, 0.55), 0 0 0 1px rgba(251, 191, 36, 0.25), 0 0 44px rgba(251, 191, 36, 0.18);
+    }
+
+    .hero .btn-primary:hover {
+      box-shadow: 0 16px 52px rgba(147, 51, 234, 0.65), 0 0 0 1px rgba(251, 191, 36, 0.35), 0 0 56px rgba(251, 191, 36, 0.25);
+    }
+
+    .hero .btn-secondary {
+      background: rgba(10, 10, 15, 0.55);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Trust / facts strip at the bottom of the hero */
+    .hero-trust {
+      position: relative;
+      background: rgba(10, 10, 15, 0.72);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(251, 191, 36, 0.22);
+    }
+
+    .hero-trust-inner {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .hero-trust-item {
+      flex: 1 1 25%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .hero-trust-item + .hero-trust-item {
+      border-left: 1px solid var(--border);
+    }
+
+    .hero-trust-item svg {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      color: var(--accent-second);
+    }
+
+    .hero-trust-item a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hero-trust-item a:hover {
+      color: var(--accent-second);
+    }
+
+    /* Scroll cue */
+    .hero-scroll {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin-top: 34px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll svg {
+      width: 22px;
+      height: 22px;
+      color: var(--accent-second);
+      animation: hero-bounce 2s ease-in-out infinite;
+    }
+
+    .hero-scroll:hover {
+      color: #fff;
+    }
+
+    @keyframes hero-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-scroll svg {
+        animation: none;
+      }
     }
 
     /* About Section */
@@ -497,9 +632,35 @@
       .hero-title {
         font-size: 2.8rem;
       }
+
+      .hero {
+        background-position: center 30%;
+      }
+
+      .hero-trust-item {
+        flex: 1 1 50%;
+        padding: 12px 10px;
+        font-size: 0.85rem;
+      }
+
+      .hero-trust-item:nth-child(3) {
+        border-left: none;
+      }
+
+      .hero-trust-item:nth-child(n+3) {
+        border-top: 1px solid var(--border);
+      }
     }
 
     @media (max-width: 768px) {
+      .hero {
+        padding-top: 84px;
+      }
+
+      .hero-content {
+        padding: 32px 0 40px;
+      }
+
       .nav-links {
         display: none;
       }
@@ -604,6 +765,7 @@
         <li><a href="#how-it-works">How It Works</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#products">Products</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#reviews">Reviews</a></li>
         <li><a href="tel:7147244696" class="nav-cta" style="background:var(--accent);color:#fff;padding:8px 18px;border-radius:6px;font-weight:600;text-decoration:none;">📞 Call Now</a></li>
@@ -618,7 +780,7 @@
     <div class="container">
       <div class="hero-content">
         <span class="uppercase-label">Mobile Mechanic Services in Southern California</span>
-        <h1 class="hero-title">Accurate Diagnostics.<br>Quality Repairs.<br>Convenient Service.</h1>
+        <h1 class="hero-title">Accurate Diagnostics.<br>Quality Repairs.<br><span class="hero-accent">Convenient Service.</span></h1>
         <p class="hero-subtitle">
           Professional mobile diagnostic and repair services brought directly to you. Mech on Wheels specializes in real
           solutions, not guesswork—providing dealership-level troubleshooting and honest mechanical repairs.
@@ -628,6 +790,29 @@
           <a href="#contact" class="btn btn-secondary">Request Service</a>
         </div>
         <p style="margin-top:14px;font-size:0.85rem;color:var(--text-muted);">Or <a href="#contact" style="color:var(--accent);text-decoration:underline;">submit a service request</a> and we'll call you back.</p>
+        <a href="#services" class="hero-scroll">See Services
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-trust">
+      <div class="container hero-trust-inner">
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>Mobile Service — We Come to You</span>
+        </div>
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Westminster &amp; Orange County</span>
+        </div>
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg>
+          <span>CA BAR Registered</span>
+        </div>
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:7147244696">Call 714-724-4696</a>
+        </div>
       </div>
     </div>
   </header>
@@ -781,9 +966,15 @@
       <div class="contact-form">
         <h3 style="margin-bottom: 24px;">Request Service</h3>
         <form action="https://formspree.io/f/xkoqzval" method="POST" id="bookingForm">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" class="form-control" placeholder="Your full name" autocomplete="name" required>
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div>
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" class="form-control" placeholder="Your full name" autocomplete="name" required>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="Email address" autocomplete="email">
+            </div>
           </div>
           <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
             <div>
@@ -830,6 +1021,20 @@
             </div>
 
             <input type="hidden" id="vehicleData" name="vehicle" value="">
+          </div>
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div>
+              <label for="parts">Do you already have the parts?</label>
+              <select id="parts" name="parts" class="form-control">
+                <option value="Not sure yet">Not sure yet</option>
+                <option value="Yes — I have the parts (labor only)">Yes — I have the parts (labor only)</option>
+                <option value="No — please source the parts">No — please source the parts</option>
+              </select>
+            </div>
+            <div>
+              <label for="preferred_timing">Preferred timing</label>
+              <input type="text" id="preferred_timing" name="preferred_timing" class="form-control" placeholder="e.g. Weekday mornings, or a specific date">
+            </div>
           </div>
           <div class="form-group">
             <label for="concern">Describe the Concern</label>
@@ -893,6 +1098,55 @@
         </div>
         <a href="tel:7147244696" class="btn btn-primary" style="white-space:nowrap;">📞 (714) 724-4696</a>
       </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS SECTION -->
+  <section id="products" class="section">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:48px;">
+        <span class="uppercase-label">For Mobile Mechanics</span>
+        <h2>Tools From the Field</h2>
+        <p style="color:var(--text-muted);max-width:580px;margin:16px auto 0;">
+          The same templates, worksheets, and prompts I use on real jobs — built for mobile mechanics who want cleaner paperwork and faster diagnostics.
+        </p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-bottom:24px;">
+
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:12px;">📋</div>
+          <h3 style="color:var(--text-heading);margin-bottom:8px;">Mobile Mechanic Business Kit</h3>
+          <div style="font-size:1.6rem;font-weight:700;color:var(--accent);margin-bottom:8px;">$39</div>
+          <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.6;margin-bottom:20px;">Estimate templates, parts intake sheet, paperwork system, customer-supplied-parts waiver, and diagnostic checklist.</p>
+          <a href="https://buy.stripe.com/8x2dR9b2RfCY9gud5ub7y00" class="btn btn-primary" target="_blank" rel="noopener">Buy the Kit</a>
+        </div>
+
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:12px;">🧾</div>
+          <h3 style="color:var(--text-heading);margin-bottom:8px;">Diagnostic Worksheets Pack</h3>
+          <div style="font-size:1.6rem;font-weight:700;color:var(--accent);margin-bottom:8px;">$29</div>
+          <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.6;margin-bottom:20px;">10 printable worksheets: intake, DTC &amp; freeze frame, no-start, fuel trims, brakes, cooling, A/C, and more.</p>
+          <a href="https://buy.stripe.com/28E28rfj74Yk50eaXmb7y01" class="btn btn-primary" target="_blank" rel="noopener">Buy the Worksheets</a>
+        </div>
+
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:12px;">🤖</div>
+          <h3 style="color:var(--text-heading);margin-bottom:8px;">AI Prompts Pack for Mechanics</h3>
+          <div style="font-size:1.6rem;font-weight:700;color:var(--accent);margin-bottom:8px;">$19</div>
+          <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.6;margin-bottom:20px;">15 field-tested AI prompts for diagnostics, estimates, and customer messages.</p>
+          <a href="https://buy.stripe.com/fZucN5gnb4YkgIW4yYb7y03" class="btn btn-primary" target="_blank" rel="noopener">Buy the Prompts Pack</a>
+        </div>
+
+      </div>
+      <div style="background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:24px 32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:24px;">
+        <span style="font-size:1.5rem;">💰</span>
+        <div style="flex:1;min-width:200px;">
+          <strong style="color:var(--text-main);">Kit + Worksheets Bundle — $49</strong>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin:4px 0 0;">Get the Mobile Mechanic Business Kit and the Diagnostic Worksheets Pack together and save.</p>
+        </div>
+        <a href="https://buy.stripe.com/cNi7sLdaZcqM0JY3uUb7y02" class="btn btn-primary" style="white-space:nowrap;" target="_blank" rel="noopener">Buy the Bundle</a>
+      </div>
+      <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;">Files are emailed within 24 hours of payment.</p>
     </div>
   </section>
 
@@ -1275,6 +1529,19 @@
                 style="color: var(--text-muted); text-decoration: none;">Brakes & Suspension</a></li>
             <li style="margin-bottom: 8px;"><a href="#services"
                 style="color: var(--text-muted); text-decoration: none;">General Maintenance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 16px; font-size: 0.95rem;">Follow Us</h4>
+          <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 8px;"><a href="https://www.facebook.com/profile.php?id=61596565933676"
+                style="color: var(--text-muted); text-decoration: none;" target="_blank" rel="noopener">Facebook</a></li>
+            <li style="margin-bottom: 8px;"><a href="https://www.instagram.com/mechonwheels.oc"
+                style="color: var(--text-muted); text-decoration: none;" target="_blank" rel="noopener">Instagram</a></li>
+            <li style="margin-bottom: 8px;"><a href="https://www.tiktok.com/@mechonwheels.oc"
+                style="color: var(--text-muted); text-decoration: none;" target="_blank" rel="noopener">TikTok</a></li>
+            <li style="margin-bottom: 8px;"><a href="https://www.youtube.com/@MechOnWheelsOC"
+                style="color: var(--text-muted); text-decoration: none;" target="_blank" rel="noopener">YouTube</a></li>
           </ul>
         </div>
       </div>
