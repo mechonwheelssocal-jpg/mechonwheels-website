@@ -1188,34 +1188,69 @@
   <!-- CAR BUYER CHECKLIST SECTION -->
   <section id="report-tool-buyers" class="section">
     <div class="container">
-      <div style="text-align:center; margin-bottom:48px;">
+      <div style="text-align:center; margin-bottom:32px;">
         <span class="uppercase-label">For Car Buyers</span>
         <h2>Buying a used car? Check it like a mechanic would.</h2>
         <p style="color:var(--text-muted);max-width:620px;margin:16px auto 0;">
-          The Car Buyer Checklist by Mech on Wheels walks you through a 28-point check of a used car right on your phone — paperwork, walk-around, under the hood, start-up, interior, and the test drive. You take a photo for every item and mark it in plain English: Looks good, Concern, or Walk away. When you're done, you get a verdict summary that tells you whether the car is worth your money — or your time.
+          Our free 28-point phone checklist is coming soon. Buying in Orange County or nearby? You can request a professional inspection now.
         </p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:820px;margin:0 auto 24px;">
-
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 28px;text-align:center;">
-          <div style="font-size:2rem;margin-bottom:12px;">🔍</div>
-          <h3 style="color:var(--text-heading);margin-bottom:8px;">Run the Checklist</h3>
-          <div style="font-size:1.6rem;font-weight:700;color:var(--accent);margin-bottom:8px;">Free</div>
-          <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.6;margin-bottom:20px;">The full 28-point guided checklist with a photo for every item, and your verdict summary on screen when you finish — Looks good, Concern, and Walk away counts at a glance. No charge to run it.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;max-width:820px;margin:0 auto 24px;">
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center;">
+          <h3 style="margin-bottom:8px;">Free Buyer Checklist</h3>
+          <p style="margin:0;color:var(--text-muted);">Coming soon. A guided walk-through with photos and an on-screen summary.</p>
         </div>
-
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 28px;text-align:center;">
-          <div style="font-size:2rem;margin-bottom:12px;">📄</div>
-          <h3 style="color:var(--text-heading);margin-bottom:8px;">Full Report</h3>
-          <div style="font-size:1.6rem;font-weight:700;color:var(--accent);margin-bottom:8px;">$2.99<span style="font-size:0.95rem;font-weight:500;color:var(--text-muted);">/report</span></div>
-          <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.6;margin-bottom:20px;">Unlock the polished PDF report with every photo and verdict, a shareable link you can send to anyone, and a ready-made list of questions to ask the seller about every Concern you found.</p>
-          <a href="https://buy.stripe.com/9B6dR91shbmIdwK0iIb7y09" class="btn btn-primary" target="_blank" rel="noopener">Unlock a Report — $2.99</a>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center;">
+          <h3 style="margin-bottom:8px;">Full PDF Report</h3>
+          <p style="margin:0;color:var(--text-muted);">Not yet available. Planned: a shareable PDF with photos, findings, and questions for the seller.</p>
         </div>
-
       </div>
-      <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;max-width:620px;margin:0 auto 12px;">Checkout is handled securely by Stripe. After you check out, we'll email you at the address you paid with to finish setting up your access. Questions first? Email <a href="mailto:mechonwheels.socal@gmail.com" style="color:var(--accent);text-decoration:underline;">mechonwheels.socal@gmail.com</a>.</p>
-      <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;max-width:620px;margin:0 auto 12px;">Buying in Orange County or nearby? If your checklist turns up concerns, we can look the car over in person — <a href="#contact" style="color:var(--accent);text-decoration:underline;">book a professional pre-purchase inspection with Mech on Wheels</a>.</p>
-      <p style="text-align:center;color:var(--text-muted);font-size:0.8rem;max-width:620px;margin:0 auto;">The Car Buyer Checklist is a personal checklist to help you look a car over. It is not a professional inspection, a warranty, or a guarantee of a vehicle's condition.</p>
+      <div style="text-align:center;margin:0 auto 16px;">
+        <a href="#inspection-request" class="btn btn-primary">Request a pre-purchase inspection</a>
+      </div>
+      <p style="text-align:center;color:var(--text-muted);font-size:0.8rem;max-width:620px;margin:0 auto;">The checklist is not a professional inspection, warranty, or guarantee of a vehicle's condition.</p>
+      <div class="contact-form" id="inspection-request" style="max-width:620px;margin:40px auto 0;scroll-margin-top:110px;">
+        <h3 style="margin-bottom:8px;">Request a pre-purchase inspection</h3>
+        <p style="margin-bottom:24px;color:var(--text-muted);">We’ll call to confirm the scope, price, and availability. This does not book an appointment.</p>
+        <form action="https://formspree.io/f/xkoqzval" method="POST" id="inspectionForm">
+          <input type="hidden" name="request_type" value="Pre-purchase inspection">
+          <input type="hidden" name="source" value="car_buyer_checklist">
+          <div class="form-group">
+            <label for="inspection-name">Name</label>
+            <input id="inspection-name" name="name" type="text" class="form-control" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="inspection-phone">Phone</label>
+            <input id="inspection-phone" name="phone" type="tel" class="form-control" autocomplete="tel" required>
+          </div>
+          <div class="form-group">
+            <label for="inspection-email">Email (optional)</label>
+            <input id="inspection-email" name="email" type="email" class="form-control" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="inspection-vehicle">Vehicle</label>
+            <input id="inspection-vehicle" name="vehicle" type="text" class="form-control" placeholder="Year, make, and model" required>
+          </div>
+          <div class="form-group">
+            <label for="inspection-listing_or_vin">Seller listing or VIN (if available)</label>
+            <input id="inspection-listing_or_vin" name="listing_or_vin" type="text" class="form-control" placeholder="Paste the listing link or VIN">
+          </div>
+          <div class="form-group">
+            <label for="inspection-location">Vehicle city and ZIP</label>
+            <input id="inspection-location" name="location" type="text" class="form-control" placeholder="Where is the car parked?" required>
+          </div>
+          <div class="form-group">
+            <label for="inspection-decision_deadline">When do you need to decide?</label>
+            <input id="inspection-decision_deadline" name="decision_deadline" type="text" class="form-control" placeholder="Date and time, or no deadline" required>
+          </div>
+          <div class="form-group">
+            <label for="inspection-access">Seller access and permissions</label>
+            <textarea id="inspection-access" name="seller_access" class="form-control" placeholder="Can the seller give access and allow a scan and road test? If not confirmed, say so." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send inspection request</button>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -1672,8 +1707,7 @@
 
     // Formspree AJAX Submission
     const form = document.getElementById("bookingForm");
-    const status = document.getElementById("formStatus");
-    const submitBtn = document.getElementById("submitBtn");
+    const inspectionForm = document.getElementById("inspectionForm");
 
     // -- VEHICLE SELECTION LOGIC --
     const popularMakes = ["Acura", "Alfa Romeo", "Audi", "BMW", "Buick", "Cadillac", "Chevrolet", "Chrysler", "Dodge", "FIAT", "Ford", "Genesis", "GMC", "Honda", "Hyundai", "INFINITI", "Jaguar", "Jeep", "Kia", "Land Rover", "Lexus", "Lincoln", "Maserati", "Mazda", "Mercedes-Benz", "MINI", "Mitsubishi", "Nissan", "Porsche", "Ram", "Subaru", "Tesla", "Toyota", "Volkswagen", "Volvo"];
@@ -1744,8 +1778,7 @@
     toggleVehicleInput();
     // -- END VEHICLE LOGIC --
 
-    async function handleSubmit(event) {
-      event.preventDefault();
+    function handleServiceSubmit(event) {
 
       // Ensure form fields are passed dynamically to the hidden vehicle input for Formspree
       const isVin = document.querySelector('input[name="_vehicle_type"]:checked').value === "vin";
@@ -1755,7 +1788,16 @@
         document.getElementById("vehicleData").value = document.getElementById("vehicleYear").value + " " + document.getElementById("vehicleMake").value + " " + document.getElementById("vehicleModel").value;
       }
       
-      const data = new FormData(event.target);
+      return handleSubmit(event);
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      const currentForm = event.currentTarget;
+      const status = currentForm.querySelector(".form-status");
+      const submitBtn = currentForm.querySelector('button[type="submit"]');
+      const submitLabel = submitBtn.textContent;
+      const data = new FormData(currentForm);
 
       // Update UI to loading state
       submitBtn.disabled = true;
@@ -1763,8 +1805,8 @@
       status.className = "form-status";
       status.innerText = "";
 
-      fetch(event.target.action, {
-        method: form.method,
+      return fetch(currentForm.action, {
+        method: currentForm.method,
         body: data,
         headers: {
           'Accept': 'application/json'
@@ -1773,7 +1815,8 @@
         if (response.ok) {
           status.innerText = "Thanks! Your request has been sent successfully. We'll get back to you soon.";
           status.className = "form-status success";
-          form.reset();
+          currentForm.reset();
+          if (currentForm === form) toggleVehicleInput();
         } else {
           return response.json().then(data => {
             if (Object.hasOwn(data, 'errors')) {
@@ -1789,11 +1832,12 @@
         status.className = "form-status error";
       }).finally(() => {
         submitBtn.disabled = false;
-        submitBtn.innerText = "Submit Request";
+        submitBtn.textContent = submitLabel;
       });
     }
 
-    form.addEventListener("submit", handleSubmit);
+    form.addEventListener("submit", handleServiceSubmit);
+    inspectionForm.addEventListener("submit", handleSubmit);
   </script>
   <script>
     document.getElementById('copyright-year').textContent = new Date().getFullYear();
