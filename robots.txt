@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mechonwheels.info/sitemap.xml
+Sitemap: https://mech-on-wheels.com/sitemap.xml
